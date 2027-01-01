@@ -65,9 +65,9 @@ const server = http.createServer(async (req, res) => {
     }
     return json(res, out);
   }
+  if (req.method === "GET" && path === "/") return json(res, { ok: true, servico: "fpx-ponte" });
   const key = req.headers["x-admin-key"];
   if (!ADMIN_KEY || !eq(String(key || ""), ADMIN_KEY)) return json(res, { erro: "nao autorizado" }, 401);
-  if (req.method === "GET" && path === "/") return json(res, { ok: true, servico: "fpx-ponte" });
   if (req.method === "POST" && path === "/cmd") {
     const b = await readBody(req);
     if (!b || typeof b.acao !== "string") return json(res, { erro: "acao ausente" }, 400);
